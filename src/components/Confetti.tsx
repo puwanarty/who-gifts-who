@@ -29,7 +29,7 @@ export function Confetti({ active, pieceCount = DEFAULT_PIECE_COUNT }: { active:
   if (!active) return null
 
   return (
-    <div className="confetti" aria-hidden="true">
+    <div className="confetti">
       {pieces.map((piece, index) => (
         <motion.span
           key={index}

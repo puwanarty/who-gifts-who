@@ -14,8 +14,7 @@
   text-underline-offset: 0.2em;
 }
 
-.restart-button:hover,
-.restart-button:focus-visible {
+.restart-button:hover {
   opacity: 1;
   background: rgb(255 250 242 / 0.5);
 }

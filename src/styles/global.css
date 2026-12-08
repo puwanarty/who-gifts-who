@@ -41,8 +41,3 @@ select {
 button {
   cursor: pointer;
 }
-
-*:focus-visible {
-  outline: 4px solid var(--ribbon);
-  outline-offset: 3px;
-}

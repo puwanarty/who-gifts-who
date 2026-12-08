@@ -85,7 +85,6 @@ export function SetupScreen() {
                   type="text"
                   value={person.name}
                   placeholder="ชื่อ"
-                  aria-label={`ชื่อคนที่ ${index + 1}`}
                   autoComplete="off"
                   enterKeyHint="next"
                   onChange={(event) => {
@@ -98,7 +97,6 @@ export function SetupScreen() {
                   <span className="setup-partner-label">คู่กับ</span>
                   <select
                     value={person.partnerId ?? NO_PARTNER}
-                    aria-label={`คู่ของ${displayName(person, index)}`}
                     onChange={(event) => {
                       const partnerId = event.target.value === NO_PARTNER ? null : event.target.value
                       dispatch({ type: 'setPartner', id: person.id, partnerId })
@@ -116,7 +114,6 @@ export function SetupScreen() {
                 <button
                   type="button"
                   className="setup-remove"
-                  aria-label={`ลบ${displayName(person, index)}`}
                   onClick={() => {
                     dispatch({ type: 'removeParticipant', id: person.id })
                     setMessages([])
@@ -134,7 +131,7 @@ export function SetupScreen() {
         </button>
 
         {messages.length > 0 && (
-          <div className="setup-messages" role="alert">
+          <div className="setup-messages">
             {messages.map((message) => (
               <p key={message}>{message}</p>
             ))}

@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Confetti } from '../components/Confetti'
 import { GiftBox, type GiftBoxStage } from '../components/GiftBox'
@@ -19,7 +19,6 @@ const FINISH_GUARD_MS = 1000
 /** Rendered with `key={currentGiverId}` so each giver starts with fresh local state. */
 export function RevealScreen() {
   const { state, dispatch } = useAppState()
-  const reducedMotion = useReducedMotion() ?? false
   const giverId = state.currentGiverId
   const alreadyRevealed = giverId !== null && state.revealedGiverIds.includes(giverId)
   const isLast = giverId !== null && isLastGiver(state, giverId)
@@ -55,10 +54,6 @@ export function RevealScreen() {
     if (stage !== 'idle') return
     // Mark first, so a refresh during the animation cannot give this person a second reveal.
     dispatch({ type: 'markRevealed' })
-    if (reducedMotion) {
-      open()
-      return
-    }
     const shakeMs = isLast ? LAST_SHAKE_DURATION_MS : SHAKE_DURATION_MS
     setStage('shaking')
     stopDrumroll.current = playDrumroll(shakeMs)
@@ -75,7 +70,7 @@ export function RevealScreen() {
   const giverName = nameOf(giverId)
   const receiverName = nameOf(state.assignments[giverId])
   const isOpened = stage === 'opened'
-  const skipEntrance = openedOnMount || reducedMotion
+  const skipEntrance = openedOnMount
 
   return (
     <main className="reveal">
@@ -87,7 +82,7 @@ export function RevealScreen() {
       </p>
 
       <div className="reveal-stage">
-        <div className="reveal-name-slot" aria-live="polite">
+        <div className="reveal-name-slot">
           {isOpened && (
             <motion.p
               className="reveal-name"
@@ -101,7 +96,7 @@ export function RevealScreen() {
           )}
         </div>
         <div className="reveal-box">
-          <GiftBox stage={stage} reducedMotion={reducedMotion} />
+          <GiftBox stage={stage} />
           <Confetti active={isOpened && !skipEntrance} pieceCount={isLast ? LAST_CONFETTI_PIECES : undefined} />
         </div>
         <p className="reveal-line">

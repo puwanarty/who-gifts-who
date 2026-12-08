@@ -69,10 +69,6 @@
   background: #fff;
 }
 
-.board-tag:focus-visible {
-  outline-offset: 4px;
-}
-
 /* The last guest's tag: clip-path cuts off outer borders and outlines, so the red accent is drawn inside the shape. */
 .board-tag-last {
   font-size: clamp(1.75rem, 5vmin, 3.6rem);

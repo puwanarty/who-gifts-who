@@ -14,9 +14,7 @@ export function SummaryScreen() {
         {state.participants.map((person) => (
           <li key={person.id} className="summary-row">
             <span className="summary-giver">{person.name}</span>
-            <span className="summary-arrow" aria-label="ซื้อของขวัญให้">
-              →
-            </span>
+            <span className="summary-arrow">→</span>
             <span className="summary-receiver">{nameOf.get(state.assignments?.[person.id] ?? '')}</span>
           </li>
         ))}

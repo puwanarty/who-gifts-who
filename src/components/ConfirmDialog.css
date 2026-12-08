@@ -61,8 +61,3 @@
   background: var(--lid-red);
   border-color: var(--lid-red);
 }
-
-.confirm-dialog-actions button:focus-visible {
-  outline: 0.15em solid var(--ribbon);
-  outline-offset: 0.15em;
-}

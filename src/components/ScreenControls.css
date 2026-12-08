@@ -20,8 +20,7 @@
   text-underline-offset: 0.2em;
 }
 
-.screen-control:hover,
-.screen-control:focus-visible {
+.screen-control:hover {
   opacity: 1;
   background: rgb(255 250 242 / 0.5);
 }

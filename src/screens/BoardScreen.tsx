@@ -28,8 +28,8 @@ export function BoardScreen() {
         ))}
       </ul>
       {done.length > 0 && (
-        <section className="board-done" aria-labelledby="board-done-title">
-          <h2 id="board-done-title">จับแล้ว</h2>
+        <section className="board-done">
+          <h2>จับแล้ว</h2>
           <ul>
             {done.map((person) => (
               <li key={person.id}>{person.name}</li>

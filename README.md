@@ -2,7 +2,7 @@
 
 A gift-exchange name draw for parties, played together on one big screen. [Open the app](https://puwanarty.github.io/who-gifts-who/)
 
-![The reveal screen: the gift box lid has flown off and the name of the person to buy for is shown above the box](docs/screenshot.png)
+![](docs/screenshot.png)
 
 Open it on a laptop hooked up to a TV. Each guest walks up, taps their own name, and opens a gift box to see who they buy a present for, while the whole room watches. People who came as a couple never draw their partner. The interface is in Thai.
 
