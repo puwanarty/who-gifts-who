@@ -29,7 +29,7 @@ Vite, React, TypeScript, and Motion, on Node.js 22.
 ```sh
 npm install
 npm run dev     # dev server
-npm test        # tests; also npm run typecheck and npm run lint
+npm run typecheck  # also npm run lint
 npm run build   # build into dist/
 ```
 

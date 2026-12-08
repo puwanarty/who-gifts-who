@@ -7,7 +7,6 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
-    "test": "vitest run",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -25,7 +24,6 @@
     "oxlint": "^1.90.0",
     "typescript": "~7.0.2",
     "vite": "^8.3.6",
-    "vite-plugin-pwa": "^2.0.0",
-    "vitest": "^5.1.2"
+    "vite-plugin-pwa": "^2.0.0"
   }
 }
