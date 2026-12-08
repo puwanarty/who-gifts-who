@@ -70,22 +70,6 @@ export function RevealScreen() {
     dispatch({ type: 'finishReveal' })
   }
 
-  // Space/Enter work anywhere, so a presenter clicker or keyboard can drive the reveal.
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key !== ' ' && event.key !== 'Enter') return
-      if (event.repeat) return
-      const target = event.target as HTMLElement | null
-      // Focused controls already handle these keys themselves.
-      if (target?.closest('button, input, select, textarea, a')) return
-      event.preventDefault()
-      if (stage === 'idle') press()
-      else if (stage === 'opened') finish()
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  })
-
   if (giverId === null || state.assignments === null) return null
   const nameOf = (id: string) => state.participants.find((person) => person.id === id)?.name ?? ''
   const giverName = nameOf(giverId)

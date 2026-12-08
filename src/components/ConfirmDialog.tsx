@@ -1,4 +1,4 @@
-import { useEffect, useRef, type KeyboardEvent, type MouseEvent, type SyntheticEvent } from 'react'
+import { useEffect, useRef, type MouseEvent, type SyntheticEvent } from 'react'
 import './ConfirmDialog.css'
 
 type ConfirmDialogProps = {
@@ -22,7 +22,7 @@ export function ConfirmDialog({ open, message, confirmLabel, onConfirm, onCancel
     if (!dialog) return
     if (open && !dialog.open) {
       dialog.showModal()
-      // A stray clicker press (Space/Enter) must cancel, never confirm, so focus starts on cancel.
+      // Focus starts on cancel so a stray Enter never confirms a destructive action.
       cancelRef.current?.focus()
     } else if (!open && dialog.open) {
       dialog.close()
@@ -40,23 +40,8 @@ export function ConfirmDialog({ open, message, confirmLabel, onConfirm, onCancel
     if (event.target === event.currentTarget) onCancel()
   }
 
-  // A click on the card's text moves focus to the dialog itself. Space/Enter there must still cancel, and must not
-  // bubble to window, where RevealScreen's clicker handler would start a reveal behind the dialog.
-  function onDialogKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
-    if (event.target !== event.currentTarget || (event.key !== ' ' && event.key !== 'Enter')) return
-    event.preventDefault()
-    event.stopPropagation()
-    onCancel()
-  }
-
   return (
-    <dialog
-      ref={dialogRef}
-      className="confirm-dialog"
-      onCancel={onNativeCancel}
-      onClick={onDialogClick}
-      onKeyDown={onDialogKeyDown}
-    >
+    <dialog ref={dialogRef} className="confirm-dialog" onCancel={onNativeCancel} onClick={onDialogClick}>
       <div className="confirm-dialog-card">
         <p className="confirm-dialog-message">{message}</p>
         <div className="confirm-dialog-actions">

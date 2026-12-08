@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useAppState } from '../state/AppStateContext'
 import { ConfirmDialog } from './ConfirmDialog'
-import { releaseFocus } from './releaseFocus'
 import './RestartButton.css'
 
 export function RestartButton() {
@@ -10,7 +9,7 @@ export function RestartButton() {
 
   return (
     <>
-      <button type="button" className="restart-button" onClick={(event) => releaseFocus(event, () => setConfirming(true))}>
+      <button type="button" className="restart-button" onClick={() => setConfirming(true)}>
         เริ่มใหม่
       </button>
       <ConfirmDialog

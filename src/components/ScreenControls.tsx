@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { setSoundMuted } from '../sound/sound'
 import { loadMuted, saveMuted } from '../sound/soundPreference'
-import { releaseFocus } from './releaseFocus'
 import './ScreenControls.css'
 
 /** Sound and fullscreen toggles, shown on every screen for whoever runs the party laptop. */
@@ -29,11 +28,11 @@ export function ScreenControls() {
 
   return (
     <div className="screen-controls">
-      <button type="button" className="screen-control" onClick={(event) => releaseFocus(event, () => setMuted(!muted))}>
+      <button type="button" className="screen-control" onClick={() => setMuted(!muted)}>
         {muted ? 'เปิดเสียง' : 'ปิดเสียง'}
       </button>
       {canFullscreen && (
-        <button type="button" className="screen-control" onClick={(event) => releaseFocus(event, toggleFullscreen)}>
+        <button type="button" className="screen-control" onClick={toggleFullscreen}>
           {isFullscreen ? 'ออกจากเต็มจอ' : 'เต็มจอ'}
         </button>
       )}
